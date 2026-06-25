@@ -1,9 +1,9 @@
 import axios from 'axios';
 import { useEffect, useRef, useState } from 'react';
 
-// ✅ Vercel proxy base URL (no env needed)
-const BASE = '/api';
-
+// ✅ Local dev: direct backend URL
+const BASE = import.meta.env.VITE_API_URL;
+ console.log("API BASE URL:", BASE);
 const api = axios.create({
   baseURL: BASE,
   timeout: 5000,
